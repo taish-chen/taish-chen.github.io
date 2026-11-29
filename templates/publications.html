@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<section class="publication-index">
+  <h1>{{ section.title }}</h1>
+  {% if section.content | trim %}<div class="prose">{{ section.content | safe }}</div>{% endif %}
+  {% if section.pages | length == 0 %}
+  <p class="muted">No publications listed yet.</p>
+  {% else %}
+  {% set publication_pages = section.pages %}
+  {% set featured_only = false %}
+  <div class="publication-timeline">{% include "publication-timeline.html" %}</div>
+  {% endif %}
+</section>
+{% endblock content %}

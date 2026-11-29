@@ -1,0 +1,30 @@
+<li class="publication">
+  {% if paper.extra.teaser %}
+  <img class="teaser" src="{{ paper.permalink }}{{ paper.extra.teaser }}" alt="" loading="lazy">
+  {% endif %}
+  <div>
+    {% if paper.extra.example %}<span class="tag">Layout example</span>{% endif %}
+    {% if featured_only %}
+    <h4 class="publication-title"><a href="{{ paper.permalink }}">{{ paper.title }}</a></h4>
+    {% else %}
+    <h3 class="publication-title"><a href="{{ paper.permalink }}">{{ paper.title }}</a></h3>
+    {% endif %}
+    {% if paper.authors | length > 0 %}
+    {% set authors = paper.authors %}
+    <p class="muted author-list">{% include "publication-authors.html" %}</p>
+    {% endif %}
+    {% if paper.extra.venue_short %}
+    <p><span class="tag venue-tag">{{ paper.extra.venue_short }}</span></p>
+    {% elif paper.extra.venue %}
+    <p class="muted">{{ paper.extra.venue }}</p>
+    {% endif %}
+    {% if paper.description %}<p>{{ paper.description }}</p>{% endif %}
+    {% set topics = paper.extra.topics %}
+    {% include "publication-topics.html" %}
+    <nav class="links" aria-label="Resources for {{ paper.title }}">
+      {% if paper.extra.paper_url %}<a href="{{ paper.extra.paper_url }}">Paper</a>{% endif %}
+      {% if paper.extra.code_url %}<a href="{{ paper.extra.code_url }}">Code</a>{% endif %}
+      <a href="{{ paper.permalink }}">Project</a>
+    </nav>
+  </div>
+</li>

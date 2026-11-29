@@ -1,0 +1,17 @@
+{% set by_year = publication_pages | group_by(attribute="year") %}
+{% for year in by_year | keys | sort | reverse %}
+  {% set papers = by_year[year] %}
+  {% set items %}
+    {%- for paper in papers -%}
+      {%- if not featured_only or paper.extra.featured -%}
+        {%- include "publication-item.html" -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {% endset %}
+  {% if items | trim %}
+  <div class="publication-year">
+    {% if featured_only %}<h3 class="year">{{ year }}</h3>{% else %}<h2 class="year">{{ year }}</h2>{% endif %}
+    <ul class="publication-list">{{ items | safe }}</ul>
+  </div>
+  {% endif %}
+{% endfor %}

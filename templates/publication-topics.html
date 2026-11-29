@@ -1,0 +1,5 @@
+{% if topics and topics | length > 0 %}
+<ul class="publication-topics" aria-label="Research topics">
+  {% for topic in topics %}<li>{{ topic }}</li>{% endfor %}
+</ul>
+{% endif %}

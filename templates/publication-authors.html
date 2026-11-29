@@ -1,0 +1,4 @@
+{%- for author in authors -%}
+  {%- if author == config.title -%}<strong>{{ author }}</strong>{%- else -%}{{ author }}{%- endif -%}
+  {%- if not loop.last %}, {% endif -%}
+{%- endfor -%}

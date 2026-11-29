@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="home">
+  <header class="profile">
+    <h1>{{ config.title }}</h1>
+    <p class="affiliation">{{ section.extra.position }} <span aria-hidden="true">&middot;</span> <a href="{{ section.extra.affiliation_url }}">{{ section.extra.affiliation }}</a></p>
+    <div class="links">
+      {% if section.extra.email %}
+      <details class="email-contact">
+        <summary>Email</summary>
+        <span>{{ section.extra.email }}</span>
+      </details>
+      {% endif %}
+      <a href="{{ section.extra.github }}">GitHub</a>
+      <a href="{{ section.extra.profile_url }}">BU Profile</a>
+      {% if section.extra.scholar_url %}<a href="{{ section.extra.scholar_url }}">Google Scholar</a>{% endif %}
+    </div>
+  </header>
+  <div class="prose intro">{{ section.content | safe }}</div>
+  {% set news = get_section(path="news/_index.md") %}
+  {% if news.pages | length > 0 %}
+  <section class="featured" aria-labelledby="news-heading">
+    <h2 id="news-heading">News</h2>
+    <ul class="news-list">
+      {% for item in news.pages %}
+      <li>
+        <time datetime="{{ item.date | date(format='%Y-%m-%d') }}">{{ item.date | date(format='%b %d, %Y') }}</time>
+        <div class="prose">{{ item.content | safe }}</div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% set publications = get_section(path="publications/_index.md") %}
+  {% set publication_pages = publications.pages %}
+  {% set featured_only = true %}
+  {% set featured %}
+    {% include "publication-timeline.html" %}
+  {% endset %}
+  {% if featured | trim %}
+  <section class="featured">
+    <h2>Selected Publications</h2>
+    <div class="publication-timeline">
+      {{ featured | safe }}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock content %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<article class="paper">
+  <a class="back-link" href="{{ get_url(path='@/publications/_index.md') }}">&larr; All publications</a>
+  <header class="paper-heading">
+    {% if page.extra.example %}<span class="tag">Layout example</span>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.authors | length > 0 %}
+    {% set authors = page.authors %}
+    <p class="author-list">{% include "publication-authors.html" %}</p>
+    {% endif %}
+    {% if page.extra.venue %}<p class="muted">{{ page.extra.venue }}</p>{% endif %}
+    {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+    {% set topics = page.extra.topics %}
+    {% include "publication-topics.html" %}
+    {% if page.extra.paper_url or page.extra.pdf_url or page.extra.code_url or page.extra.slides_url or page.extra.poster_url %}
+    <nav class="links" aria-label="Paper resources">
+      {% if page.extra.paper_url %}<a href="{{ page.extra.paper_url }}">Paper</a>{% endif %}
+      {% if page.extra.pdf_url %}<a href="{{ page.extra.pdf_url }}">PDF</a>{% endif %}
+      {% if page.extra.code_url %}<a href="{{ page.extra.code_url }}">Code</a>{% endif %}
+      {% if page.extra.slides_url %}<a href="{{ page.extra.slides_url }}">Slides</a>{% endif %}
+      {% if page.extra.poster_url %}<a href="{{ page.extra.poster_url }}">Poster</a>{% endif %}
+    </nav>
+    {% endif %}
+  </header>
+  <div class="prose">{{ page.content | safe }}</div>
+</article>
+{% endblock content %}

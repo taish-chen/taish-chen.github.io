@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <script src="{{ get_url(path='js/theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ get_url(path='css/site.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a{% if current_path == '/' %} aria-current="page"{% endif %} href="{{ get_url(path='/') }}">Home</a>
+      <a{% if current_path == '/publications/' %} aria-current="page"{% endif %} href="{{ get_url(path='@/publications/_index.md') }}">Publications</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main class="wrap">{% block content %}{% endblock content %}</main>
+</body>
+</html>
